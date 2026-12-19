@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy sign-in</title>
+<style>
+  body { font-family: Jost, Helvetica, Arial, sans-serif; background:#faf6f0; color:#5b4636; display:flex; justify-content:center; padding:48px 16px; }
+  .card { max-width:560px; width:100%; background:#fff; border:1px solid #e8d9c5; border-radius:12px; padding:32px; }
+  h1 { font-family: "Playfair Display", Georgia, serif; font-size:24px; margin:0 0 12px; }
+  textarea { width:100%; height:90px; font-size:14px; padding:10px; border:1px solid #e8d9c5; border-radius:8px; box-sizing:border-box; }
+  button { margin-top:12px; background:#d6457f; color:#fff; border:0; border-radius:8px; padding:10px 18px; font-size:15px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Etsy sign-in</h1>
+  <p id="msg">Reading your sign-in details...</p>
+  <textarea id="out" readonly style="display:none"></textarea>
+  <button id="copy" style="display:none">Copy</button>
+</div>
+<script>
+  var p = new URLSearchParams(window.location.search);
+  var msg = document.getElementById("msg");
+  var out = document.getElementById("out");
+  var btn = document.getElementById("copy");
+  if (p.get("error")) {
+    msg.textContent = "Etsy returned an error: " + (p.get("error_description") || p.get("error"));
+  } else if (p.get("code")) {
+    msg.textContent = "Approved. Copy the text below and give it to the tool.";
+    out.value = "code=" + p.get("code") + "\nstate=" + (p.get("state") || "");
+    out.style.display = "block";
+    btn.style.display = "inline-block";
+    btn.onclick = function () { out.select(); document.execCommand("copy"); btn.textContent = "Copied"; };
+  } else {
+    msg.textContent = "No sign-in details found. Start the sign-in from the tool.";
+  }
+</script>
+</body>
+</html>
